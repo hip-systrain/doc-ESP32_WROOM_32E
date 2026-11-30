@@ -184,28 +184,28 @@ ESP32では、専用のJTAGデバッガ(例：ESP-PROG)を接続することで�
 ## 2. シリアルターミナルの使い方
 本章ではシリアルターミナルの使い方とログの出力方法を説明する。
 ### 2.1 使用するツールと接続方法
-使用するツール：VS Code(ESP-IDF Extension)<br>
+使用するツール：VSCode(ESP-IDF Extension)<br>
 接続方法：マイコンとPCをUSB接続する。<br>
 
 ### 2.2 通信設定(ポート、ボーレートなど)
-ポート：COM3(Silicon Labs CP210x USB to UART Bridgeが表示されるポート)<br>
+ポート：マイコンとPCをUSB接続後、デバイスマネージャーの"ポート（COMとLPT）"の項目に追加表示されるポート番号(例：COM3)<br>
 ボーレート：ESP-IDFにより自動設定されるため設定は不要。<br>
 ### 2.3 動作確認
 サンプルプログラムをマイコンに書き込んで実行し、シリアルターミナルの出力を確認する。<br>
 次に手順を示す。<br>
-1. `ctrl + shift + P`コマンドでコマンドパレットを開く。<br>
+1. VSCodeをアクティブにして、`ctrl + shift + P`コマンド(または「F1」キー押下)でコマンドパレットを開く。<br>
 
 1. コマンドパレットに`ESP-IDF: New Project`を入力し、赤枠で囲んだ`ESP-IDF: New Project`を押下する。<br>
-<img src="./images/E1_ESP-IDF_New_Project2.png" width="300" height="" alt="New_Project"><br><br>
+<img src="./images/E1_ESP-IDF_New_Project2_2.png" width="300" height="" alt="New_Project"><br><br>
 
 1. ESP-IDFのバージョンを選択する。<br>
-<img src="./images/E1_ESP-IDF_ver_select.png" width="300" height="" alt="ESP-IDF_ver.select"><br><br>
+<img src="./images/E1_ESP-IDF_ver_select_2.png" width="300" height="" alt="ESP-IDF_ver.select"><br><br>
 
 1. ESP-IDF Examples > get-started > hello_worldと押下して進む。<br>
-<img src="./images/E1_ESP-IDF_hello1.png" width="300" height="" alt="hello1"><br><br>
+<img src="./images/E1_ESP-IDF_hello1_2.png" width="300" height="" alt="hello1"><br><br>
 
 1. hello_worldを押下すると赤枠で示したボタンが表示されるので押下する。<br>
-<img src="./images/E1_ESP-IDF_hello2.png" width="300" height="" alt="hello2"><br><br>
+<img src="./images/E1_ESP-IDF_hello2_2.png" width="300" height="" alt="hello2"><br><br>
 
 1. Choose ESP-IDF Target (IDF_TARGET)をesp32にする。<br>
 他の項目はデフォルトのままでよい。<br>
@@ -217,14 +217,20 @@ ESP32では、専用のJTAGデバッガ(例：ESP-PROG)を接続することで�
 1. Open Projectを押下する。<br>
 <img src="./images/E1_ESP-IDF_hello4.png" width="300" height="" alt="hello4"><br><br>
 
+1. 画面下部の星マークを押下する。<br>
+<img src="./images/E1_ESP-IDF_hello11.png" width="300" height="" alt="hello5"><br><br>
+
+1. 画面上部のUARTを押下する。<br>
+<img src="./images/E1_ESP-IDF_hello12.png" width="500" height="" alt="hello6"><br><br>
+
 1. 画面下部のプラグマークを押下する。<br>
-<img src="./images/E1_ESP-IDF_hello5.png" width="300" height="" alt="hello5"><br><br>
+<img src="./images/E1_ESP-IDF_hello5_2.png" width="300" height="" alt="hello5"><br><br>
 
 1. 画面上部のCOMx Silicon Labsを押下する。<br>
-<img src="./images/E1_ESP-IDF_hello6.png" width="500" height="" alt="hello6"><br><br>
+<img src="./images/E1_ESP-IDF_hello6_2.png" width="500" height="" alt="hello6"><br><br>
 
 1. 画面下部の炎マーク(Build, Flash and Monitor)を押下する。<br>
-<img src="./images/E1_ESP-IDF_hello7.png" width="300" height="" alt="hello7"><br><br>
+<img src="./images/E1_ESP-IDF_hello7_2.png" width="300" height="" alt="hello7"><br><br>
 
 > 確認: ビルドと書込みを待ち、ターミナルに`Hello world!`が出力されれば成功<br>
 > 注意: このとき自動でプログラムがリスタートされ続けるが、期待通りの挙動<br>
