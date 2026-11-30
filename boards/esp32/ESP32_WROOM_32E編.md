@@ -225,7 +225,7 @@ ESP32では、専用のJTAGデバッガ(例：ESP-PROG)を接続することで�
 1. 画面下部の炎マーク(Build, Flash and Monitor)を押下する。<br>
 <img src="./images/E1_ESP-IDF_hello7.png" width="300" height="" alt="hello7"><br><br>
 
-> 確認: ビルドと書き込みを待ち、ターミナルに`Hello world!`が出力されれば成功<br>
+> 確認: ビルドと書込みを待ち、ターミナルに`Hello world!`が出力されれば成功<br>
 > 注意: このとき自動でプログラムがリスタートされ続けるが、期待通りの挙動<br>
 <img src="./images/E1_ESP-IDF_hello10.png" width="500" height="" alt="hello10"><br>
 
@@ -348,7 +348,7 @@ void app_main(void)
 1. 画面下部の炎マーク(Build, Flash and Monitor)を押下する。<br>
 <img src="./images/E1_ESP-IDF_hello7.png" width="300" height="" alt="hello7"><br><br>
 
-> 確認:画面右下にFlash Doneが表示されれば成功。
+> 確認 :画面右下にFlash Doneが表示されれば成功。<br>
 <img src="./images/E1_flash_done.png" width="300" height="" alt="flash_done"><br><br>
 
 
@@ -429,7 +429,7 @@ void app_main(void)
 1. 画面下部の炎マーク(Build, Flash and Monitor)を押下する。<br>
 <img src="./images/E1_ESP-IDF_hello7.png" width="300" height="" alt="hello7"><br><br>
 
-> 確認:画面右下にFlash Doneが表示されれば成功。
+> 確認: 画面右下にFlash Doneが表示されれば成功。<br>
 <img src="./images/E1_flash_done.png" width="300" height="" alt="flash_done"><br><br>
 
 #### 5.3.5 動作確認
@@ -496,11 +496,11 @@ void app_main(void)
 1. 画面下部の炎マーク(Build, Flash and Monitor)を押下する。<br>
 <img src="./images/E1_ESP-IDF_hello7.png" width="300" height="" alt="hello7"><br><br>
 
-> 確認:画面右下にFlash Doneが表示されれば成功。
+> 確認: 画面右下にFlash Doneが表示されれば成功。<br>
 <img src="./images/E1_flash_done.png" width="300" height="" alt="flash_done"><br><br>
 
 #### 5.4.5 動作確認
-> 確認:ボタンを押下したとき次のようにカウントがターミナルに出力されれば成功<br>
+> 確認: ボタンを押下したとき次のようにカウントがターミナルに出力されれば成功<br>
 > - BUTTON: Button count: 1
 > - BUTTON: Button count: 2
 > - BUTTON: Button count: 3 …
@@ -585,7 +585,7 @@ void app_main(void)
 1. 画面下部の炎マーク(Build, Flash and Monitor)を押下する。<br>
 <img src="./images/E1_ESP-IDF_hello7.png" width="300" height="" alt="hello7"><br><br>
 
-> 確認:画面右下にFlash Doneが表示されれば成功。
+> 確認: 画面右下にFlash Doneが表示されれば成功。<br>
 <img src="./images/E1_flash_done.png" width="300" height="" alt="flash_done"><br><br>
 
 #### 5.5.5 動作確認
@@ -689,7 +689,7 @@ void button_task(void *pvParameters)
 1. 画面下部の炎マーク(Build, Flash and Monitor)を押下する。<br>
 <img src="./images/E1_ESP-IDF_hello7.png" width="300" height="" alt="hello7"><br><br>
 
-> 確認:画面右下にFlash Doneが表示されれば成功。
+> 確認: 画面右下にFlash Doneが表示されれば成功。<br>
 <img src="./images/E1_flash_done.png" width="300" height="" alt="flash_done"><br><br>
 
 
@@ -848,7 +848,7 @@ void led_task(void *pvParameters)
 1. 画面下部の炎マーク(Build, Flash and Monitor)を押下する。<br>
 <img src="./images/E1_ESP-IDF_hello7.png" width="300" height="" alt="hello7"><br><br>
 
-> 確認:画面右下にFlash Doneが表示されれば成功
+> 確認: 画面右下にFlash Doneが表示されれば成功<br>
 <img src="./images/E1_flash_done.png" width="300" height="" alt="flash_done"><br><br>
 
 
@@ -874,7 +874,7 @@ void led_task(void *pvParameters)
 | サンプルの hello_world を使用しても、文頭にあるincludeの行が全てエラー表示になる。 | PCとマイコンをUSB接続した状態で初回ビルドをしていない。 | PCとマイコンをUSB接続した状態で初回ビルドする。 |
 | サンプルの hello_world を使用してビルドしても「Hello world!」が出力されない。 | 本手順書で対応漏れの項目がある。 | 本手順書通りに対応し、対応できない項目があれば有識者に確認する。 |
 | ビルド後、エラーメッセージ「No serial ports found.」が表示される。 | マイコンがPCと接続されていない。または、ポート番号がかみ合っていない。 | デバイスマネージャーを起動し、ポート番号が認証していることを確認する。 |
-| ビルド後、エラーメッセージ「ERROR: A fatal error occurred: Could not open COM3, the port is busy or doesn't exist.」が表示される。 | 一方のVSCodeでビルドまたは実行中の時、他方のVSCodeでビルドしている。 | ビルドまたは実行時は1ファイルのみにする。 |
+| ビルド後、エラーメッセージ「ERROR: A fatal error occurred: Could not open COM3, the port is busy or doesn't exist.」が表示される。 | 一方のVSCodeでビルドまたは実行中の時、他方のVSCodeでビルドしている。 | ビルドまたは実行時は1プロジェクトのみにする。 |
 | ビルドは成功したが、LEDが点灯しない、ボタン操作が機能しない。 | プログラムとマイコンでPIN番号が一致していない。 | PIN番号を一致させる。 |
 
 ## 8. 参考資料
