@@ -218,19 +218,19 @@ ESP32では、専用のJTAGデバッガ(例：ESP-PROG)を接続することで�
 <img src="./images/E1_ESP-IDF_hello4.png" width="300" height="" alt="hello4"><br><br>
 
 1. 画面下部の星マークを押下する。<br>
-<img src="./images/E1_ESP-IDF_hello11.png" width="300" height="" alt="hello5"><br><br>
+<img src="./images/E1_ESP-IDF_hello11.png" width="500" height="" alt="hello5"><br><br>
 
 1. 画面上部のUARTを押下する。<br>
 <img src="./images/E1_ESP-IDF_hello12.png" width="500" height="" alt="hello6"><br><br>
 
 1. 画面下部のプラグマークを押下する。<br>
-<img src="./images/E1_ESP-IDF_hello5_2.png" width="300" height="" alt="hello5"><br><br>
+<img src="./images/E1_ESP-IDF_hello5_2.png" width="500" height="" alt="hello5"><br><br>
 
 1. 画面上部のCOMx Silicon Labsを押下する。<br>
 <img src="./images/E1_ESP-IDF_hello6_2.png" width="500" height="" alt="hello6"><br><br>
 
 1. 画面下部の炎マーク(Build, Flash and Monitor)を押下する。<br>
-<img src="./images/E1_ESP-IDF_hello7_2.png" width="300" height="" alt="hello7"><br><br>
+<img src="./images/E1_ESP-IDF_hello7_2.png" width="500" height="" alt="hello7"><br><br>
 
 > 確認: ビルドと書込みを待ち、ターミナルに`Hello world!`が出力されれば成功<br>
 > 注意: このとき自動でプログラムがリスタートされ続けるが、期待通りの挙動<br>
