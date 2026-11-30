@@ -241,32 +241,34 @@ ESP32では、専用のJTAGデバッガ(例：ESP-PROG)を接続することで�
 
 ### 3.1 新規プロジェクトの作成
 新規プロジェクトは、次の手順で作成される。<br>
-1. VSCodeをアクティブにして、「F1」キーを押下する。<br>
-1. VSCodeの画面上部で「ESP-IDF:New Project」の項目を押下する。<br>
-<img src="./images/E1_3.1.png" width="500" height="" alt="setting1"><br><br>
+1. VSCodeをアクティブにして、`ctrl + shift + P`コマンド(または「F1」キー押下)でコマンドパレットを開く。<br>
+1. コマンドパレットに`ESP-IDF: New Project`を入力し、赤枠で囲んだ`ESP-IDF: New Project`を押下する。<br>
+<img src="./images/E1_ESP-IDF_New_Project2_2.png" width="500" height="" alt="setting1"><br><br>
 
-1. VSCodeの画面上部で「ESP-IDF:Use ESP-IDF C:\・・・\esp-idf ESP-IDF vx.x.x」の項目を押下する。<br>
-<img src="./images/E1_3.2.png" width="500" height="" alt="setting2"><br><br>
+1. ESP-IDFのバージョンを選択する。<br>
+<img src="./images/E1_ESP-IDF_ver_select_2.png" width="500" height="" alt="setting2"><br><br>
 
-1. 「New Project」タブ内にある”ESP-IDF Templates”を選択し、"sample_project"を2回押下する。<br>
+1. 「New Project」タブ内にある”ESP-IDF Templates”を押下し、"sample_project"を2回押下する。<br>
 <img src="./images/E1_3.3.png" width="500" height="" alt="setting3"><br><br>
 
 1. 「New Project」タブ内に表示された「Create project using template sample_project」を押下する。<br>
 <img src="./images/E1_3.4.png" width="500" height="" alt="setting4"><br><br>
 
 1. 「New Project」タブ内で画面が更新されたら、設定内容を確認し、画面下側にある「Create Project」を押下する。<br>
-「Enter Project directory」の項目は任意のパスを設定する。その他の項目はデフォルトで設定する。<br>
+「Project Name」は任意の名称を付け、「Enter Project directory」の項目は任意のパスを設定する。その他の項目はデフォルトで設定する。<br>
 <img src="./images/E1_3.5.png" width="500" height="" alt="setting5"><br><br>
 
 1. 「New Project」タブ内で画面が更新されたら、「Open Project」を押下する。<br>
+<img src="./images/E1_3.6.png" width="500" height="" alt="setting6"><br><br>
+
 > 確認: プロジェクトが開けば成功<br>
-<img src="./images/E1_3.6.png" width="500" height="" alt="setting6"><br>
+<img src="./images/E1_3.9.png" width="500" height="" alt="setting8"><br>
 
 ### 3.2 プロジェクトの構成(フォルダ・ファイルの役割)
 プロジェクト構成は次に示す。<br>
-フォルダ：sample_projectで作成されたフォルダである。研修時はフォルダの追加をせずにデフォルトのままにする。<br>
-ファイル：sample_projectで作成されたファイルである。研修時はファイルの追加をせずにmain.cの中に処理を全て記載する。<br>
-<img src="./images/E1_3.8.png" width="500" height="" alt="setting7"><br>
+本手順書の題材では、mainフォルダの中にある main.c のみを修正してプログラムを作成する。<br>
+1行目のエラーは、PCとマイコンをUSB接続した状態で初回ビルドすることで解決する。<br>
+<img src="./images/E1_3.10.png" width="500" height="" alt="setting7"><br>
 
 ## 4. コーディング・ビルド・書込み(RTOSなし)
 
