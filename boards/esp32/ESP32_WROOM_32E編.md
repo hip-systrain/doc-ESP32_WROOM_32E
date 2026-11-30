@@ -12,7 +12,7 @@
 |---|---|
 | 対象ボード | ESP32_WROOM_32E |
 | 開発言語 | C言語 |
-| IDE・ツール | VS Code ver1.146.0 |
+| IDE・ツール | VSCode ver1.146.0 |
 ||ESP-IDF Extension ver2.3.0|
 ||ESP-IDF Installation Maneger ver0.21.1|
 ||CP210x Windows Drivers ver6.7.6|
@@ -46,7 +46,7 @@
 
 ### 0.2 必要な機材
 必要な機材を次の表に示す。
-#### 表1.必要機材一覧
+
 | 品名 | 数量 | 備考 |
 |---|---|---|
 | ESP32-DevKitC V4 (ESP32-WROOM-32E) | 1人1台 | 開発するボード本体 |
