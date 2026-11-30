@@ -95,8 +95,7 @@ ESP32では、専用のJTAGデバッガ(例：ESP-PROG)を接続することで�
 ### 1.1 ツールのインストール
 #### VS Code インストール手順
 1. VSCode公式の[ダウンロードページ](https://code.visualstudio.com/download)へアクセスし、Windows向けインストーラをダウンロードする。<br>
-<img src="./images/E1_vscode_download.png" width="300" height="" alt="VSCodeインストーラ_ダウンロード手順"><br>
-<br>
+<img src="./images/E1_vscode_download.png" width="300" height="" alt="VSCodeインストーラ_ダウンロード手順"><br><br>
 
 1. ダウンロードしたインストーラ`VSCodeUserSetup-x64-1.147`を実行する。
 1. 「同意する」にチェックを入れて「次へ」を押下する。<br>
@@ -135,7 +134,7 @@ ESP32では、専用のJTAGデバッガ(例：ESP-PROG)を接続することで�
 <img src="./images/E1_ESP-eim_download.png" width="300" height="" alt="EIM_download手順"><br><br>
 
 #### ESP-IDF 本体インストール手順
-1. `eim-gui-windows-x64.exe`を実行する。
+1. `eim-gui-windows-x64.exe`を実行する。<br>
 
 1. Start Installationを押下する。<br>
 <img src="./images/E1_ESP-IDF_install1.png" width="300" height="" alt="Start_Installation"><br><br>
@@ -171,7 +170,7 @@ ESP32では、専用のJTAGデバッガ(例：ESP-PROG)を接続することで�
 1. 「同意します」にチェックを入れて「次へ」を押下する。<br>
 <img src="./images/E1_CP210xDrivers_install3.png" width="300" height="" alt="Driver_Installation3"><br><br>
 
-> 完了画面が表示されれば成功<br>
+> 確認:完了画面が表示されれば成功<br>
 <img src="./images/E1_CP210xDrivers_install4.png" width="300" height="" alt="Driver_Installation4"><br><br>
 
 
@@ -229,7 +228,7 @@ ESP32では、専用のJTAGデバッガ(例：ESP-PROG)を接続することで�
 1. 画面下部の炎マーク(Build, Flash and Monitor)を押下する。<br>
 <img src="./images/E1_ESP-IDF_hello7.png" width="300" height="" alt="hello7"><br><br>
 
-> 確認:ビルドと書き込みを待ち、ターミナルに`Hello world!`が出力されれば成功<br>
+> 確認:ビルドと書込みを待ち、ターミナルに`Hello world!`が出力されれば成功<br>
 > 注意:このとき自動でプログラムがリスタートされ続けるが、期待通りの挙動<br>
 <img src="./images/E1_ESP-IDF_hello10.png" width="500" height="" alt="hello10"><br><br>
 
@@ -348,8 +347,13 @@ void app_main(void)
     }
 }
 ```
-#### 5.2.4 ビルドと書き込み
-本手順書の「[2.3 動作確認](#23-動作確認)」と同様の対応をする。
+#### 5.2.4 ビルドと書込み
+1. 画面下部の炎マーク(Build, Flash and Monitor)を押下する。<br>
+<img src="./images/E1_ESP-IDF_hello7.png" width="300" height="" alt="hello7"><br><br>
+
+> 確認:画面右下にFlash Doneが表示されれば成功。
+<img src="./images/E1_flash_done.png" width="300" height="" alt="flash_done"><br><br>
+
 
 #### 5.2.5 動作確認
 > 確認:次の2点が確認できれば成功<br>
@@ -424,14 +428,18 @@ void app_main(void)
     }
 }
 ```
-#### 5.3.4 ビルドと書き込み
-本手順書の「[2.3 動作確認](#23-動作確認)」と同様の対応をする。
+#### 5.3.4 ビルドと書込み
+1. 画面下部の炎マーク(Build, Flash and Monitor)を押下する。<br>
+<img src="./images/E1_ESP-IDF_hello7.png" width="300" height="" alt="hello7"><br><br>
+
+> 確認:画面右下にFlash Doneが表示されれば成功。
+<img src="./images/E1_flash_done.png" width="300" height="" alt="flash_done"><br><br>
 
 #### 5.3.5 動作確認
-ビルド成功後、次の確認を行う。<br>
-- ボタンを押下したときターミナルにLED_CONTROL: LED ONが出力されることを確認する。<br>
-- ボタンを離したときターミナルにLED_CONTROL: LED OFFが出力されることを確認する。<br>
-- ボタン押下中にLEDが点灯し、離すと消灯することを確認する。<br>
+> 確認:次の3点が確認できれば成功<br>
+    ボタンを押下したときターミナルにLED_CONTROL: LED ONが出力されることを確認する。<br>
+    ボタンを離したときターミナルにLED_CONTROL: LED OFFが出力されることを確認する。<br>
+    ボタン押下中にLEDが点灯し、離すと消灯することを確認する。<br>
 
 ### 5.4　題材3:UART出力
 #### 5.4.1 作るもの
@@ -487,12 +495,15 @@ void app_main(void)
     }
 }
 ```
-#### 5.4.4 ビルドと書き込み
-本手順書の「[2.3 動作確認](#23-動作確認)」と同様の対応をする。
+#### 5.4.4 ビルドと書込み
+1. 画面下部の炎マーク(Build, Flash and Monitor)を押下する。<br>
+<img src="./images/E1_ESP-IDF_hello7.png" width="300" height="" alt="hello7"><br><br>
+
+> 確認:画面右下にFlash Doneが表示されれば成功。
+<img src="./images/E1_flash_done.png" width="300" height="" alt="flash_done"><br><br>
 
 #### 5.4.5 動作確認
-ビルド成功後、次の確認を行う。<br>
-- ボタンを押下すると次のようにカウントがターミナルに出力されることを確認する。<br>
+> 確認:ボタンを押下したとき次のようにカウントがターミナルに出力されれば成功<br>
 BUTTON: Button count: 1<br>
 BUTTON: Button count: 2<br>
 BUTTON: Button count: 3 …<br>
@@ -573,13 +584,17 @@ void app_main(void)
     }
 }
 ```
-#### 5.5.4 ビルドと書き込み
-本手順書の「[2.3 動作確認](#23-動作確認)」と同様の対応をする。
+#### 5.5.4 ビルドと書込み
+1. 画面下部の炎マーク(Build, Flash and Monitor)を押下する。<br>
+<img src="./images/E1_ESP-IDF_hello7.png" width="300" height="" alt="hello7"><br><br>
+
+> 確認:画面右下にFlash Doneが表示されれば成功。
+<img src="./images/E1_flash_done.png" width="300" height="" alt="flash_done"><br><br>
 
 #### 5.5.5 動作確認
-ビルド成功後、次の確認を行う。<br>
-- LEDが点滅することを確認する。<br>
-- ターミナルにLED: LED ONと、 LED: LED OFF が交互に出力されることを確認する。<br>
+> 確認:次の2点が確認できれば成功<br>
+    LEDが点滅することを確認する。<br>
+    ターミナルにLED: LED ONと、 LED: LED OFF が交互に出力されることを確認する。<br>
 
 ### 5.6 題材5:複数タスク
 #### 5.6.1 作るもの
@@ -674,15 +689,20 @@ xTaskCreate()で設定する引数の意味を次に示す。
 ```
 
 #### 5.6.4 ビルドと書込み
-本手順書の「2.3 動作確認」と同様の対応をする。
+1. 画面下部の炎マーク(Build, Flash and Monitor)を押下する。<br>
+<img src="./images/E1_ESP-IDF_hello7.png" width="300" height="" alt="hello7"><br><br>
+
+> 確認:画面右下にFlash Doneが表示されれば成功。
+<img src="./images/E1_flash_done.png" width="300" height="" alt="flash_done"><br><br>
+
 
 #### 5.6.5 動作確認
-ビルド成功後、次の確認を行う。
-- マイコンボードのボタンを押下することで、LEDの表示でON/OFFが切り替わることを確認する。
-- マイコンボードのボタンを押下し続けることで、LEDの表示が点滅することを確認する。
-- マイコンボードのボタンを押下することで、vscodeのターミナルに次の2点が交互に出力されることを確認する。
-  * BUTTON: LED state changed: 1
-  * BUTTON: LED state changed: 0
+> 確認:次の3点が確認できれば成功<br>
+    ・マイコンボードのボタンを押下することで、LEDの表示でON/OFFが切り替わることを確認する。<br>
+    ・マイコンボードのボタンを押下し続けることで、LEDの表示が点滅することを確認する。<br>
+    ・マイコンボードのボタンを押下することで、vscodeのターミナルに次の2点が交互に出力されることを確認する。<br>
+      * BUTTON: LED state changed: 1<br>
+      * BUTTON: LED state changed: 0
 
 ### 5.7 題材6:タスク間通信
 #### 5.7.1 作るもの
@@ -828,13 +848,17 @@ xQueueReceive()で設定する引数の意味を次に示す。
 ```
 
 #### 5.7.4 ビルドと書込み
-本手順書の「2.3 動作確認」と同様の対応をする。
+1. 画面下部の炎マーク(Build, Flash and Monitor)を押下する。<br>
+<img src="./images/E1_ESP-IDF_hello7.png" width="300" height="" alt="hello7"><br><br>
+
+> 確認:画面右下にFlash Doneが表示されれば成功
+<img src="./images/E1_flash_done.png" width="300" height="" alt="flash_done"><br><br>
+
 
 #### 5.7.5 動作確認
-ビルド成功後、次の確認を行う。
-- マイコンボードのボタンを押下することで、LEDの点滅表示の速度が切り替わることを確認する。
-- マイコンボードのボタンを押下することで、vscodeのターミナルに速度が更新されたログが出力されることを確認する。
-  例：Speed updated to 300 ms
+> 確認:次の2点が確認できれば成功<br>
+    ・マイコンボードのボタンを押下することで、LEDの点滅表示の速度が切り替わることを確認する。<br>
+    ・マイコンボードのボタンを押下することで、vscodeのターミナルに速度が更新されたログが出力されることを確認する。例：Speed updated to 300 ms<br>
 
 ## 6. デバッグ
 デバッグ可能な機材がないため保留とする。
