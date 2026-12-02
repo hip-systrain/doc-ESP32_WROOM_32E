@@ -24,17 +24,18 @@
 
 | 版 | 日付 | 担当者 | 内容 |
 |---|---|---|---|
-| 0.1 | 2026/11/13 | E1 | 新規作成 |
-| 0.2 | 2026/11/20 | E1 | 第0章を追加 |
-| 0.3 | 2026/11/24 | E2 | 第5章を追加 |
-| 0.4 | 2026/11/24 | E1 | 第1章を追加 |
-| 0.5 | 2026/11/25 | E2 | 第3章を追加 |
-| 0.6 | 2026/11/25 | E2 | 第7章を追加 |
-| 0.7 | 2026/11/25 | E2 | 第8章を追加 |
-| 0.8 | 2026/11/26 | E1 | 第2章を追加 |
-| 0.9 | 2026/11/26 | E1 | 第4章を追加、第5章を修正 |
-| 0.10 | 2026/11/30 | E1 | 全体の体裁修正 |
-| 0.11 | 2026/11/30 | E1, E2 | 第0,1,2,3,4章を修正 |
+| 0.1 | 2026/11/13 | 奥村幸之丞 | 新規作成 |
+| 0.2 | 2026/11/20 | 奥村幸之丞 | 第0章を追加 |
+| 0.3 | 2026/11/24 | 永山善規 | 第5章を追加 |
+| 0.4 | 2026/11/24 | 奥村幸之丞 | 第1章を追加 |
+| 0.5 | 2026/11/25 | 永山善規 | 第3章を追加 |
+| 0.6 | 2026/11/25 | 永山善規 | 第7章を追加 |
+| 0.7 | 2026/11/25 | 永山善規 | 第8章を追加 |
+| 0.8 | 2026/11/26 | 奥村幸之丞 | 第2章を追加 |
+| 0.9 | 2026/11/26 | 奥村幸之丞 | 第4章を追加、第5章を修正 |
+| 0.10 | 2026/11/30 | 奥村幸之丞 | 全体の体裁修正 |
+| 0.11 | 2026/11/30 | 奥村幸之丞, 永山善規 | 第0,1,2,3,4章を修正 |
+| 0.12 | 2026/12/02 | 永山善規 | 第0,1,2章を修正 |
 
 ---
 
@@ -42,8 +43,9 @@
 
 ### 0.1 この手順書でできること
 <!-- 読者がこの手順書を最後まで進めると何ができるようになるかを書く -->
-本手順書を最後まで進めることで、ESP32-WROOM-32Eの接続方法とプロジェクト作成およびプログラムの動作の確認が可能となる。  
-それにより、ESP32-WROOM-32Eを用いたFreeRTOS有りの組み込み開発ができるようになる。
+本手順書は、ESP32-WROOM-32Eを用いた組み込み開発を行う研修生向けに作成しており、以下ができることを目的としている。
+- ESP32-WROOM-32Eの接続方法とプロジェクト作成
+- ESP32-WROOM-32Eを用いたプログラムの動作の確認
 
 ### 0.2 必要な機材
 必要な機材を次の表に示す。
@@ -97,12 +99,25 @@ ESP32では、専用のJTAGデバッガ(例：ESP-PROG)を接続することで�
 
 ### 1.1 ツールのインストール
 本節ではVSCode、ESP-IDF拡張機能、ESP-IDF本体のインストール手順を示す。<br>
+また、インストールするツールの概要は、以下に示す。<br>
+- VSCode
+VS Code(Visual Studio Code) は、Microsoftが提供する無料のコードエディタである。
+プログラムの作成、編集、実行、デバッグを効率化できる。
+
+- ESP-IDF拡張機能
+ESP-IDF拡張機能(ESP-IDF Extension) は、VSCodeでESP32などのESP-IDF対応デバイスの開発を容易にするためのツールである。
+VSCode内でESP-IDFのSDKを簡単にセットアップし、プロジェクトを作成することができる。
+
+- ESP-IDF本体
+ESP-IDF(Espressif IoT Development Framework) は、ESP32向けの開発フレームワークである。
+ESP32シリーズのマイコンを使った開発を統一的に行える環境を提供している。
+
 #### 1.1.1 VS Code インストール手順
 本項ではVSCodeのインストール手順を示す。<br>
 1. VSCode公式の[ダウンロードページ](https://code.visualstudio.com/download)へアクセスし、Windows向けインストーラをダウンロードする。<br>
 <img src="./images/E1_vscode_download.png" width="500" height="" alt="VSCodeインストーラ_ダウンロード手順"><br><br>
 
-1. ダウンロードしたインストーラ`VSCodeUserSetup-x64-1.147`を実行する。<br>
+1. ダウンロードしたインストーラ(例：VSCodeUserSetup-x64-1.147.exe) を実行する。<br>
 1. 「同意する」にチェックを入れて「次へ」を押下する。<br>
 <img src="./images/E1_vscode_install.png" width="500" height="" alt="VSCode_インストール手順1"><br><br>
 
@@ -127,7 +142,7 @@ ESP32では、専用のJTAGデバッガ(例：ESP-PROG)を接続することで�
 #### 1.1.2 ESP-IDF Extension インストール手順
 本項ではVSCodeの拡張機能であるESP-IDF Extensionのインストール手順を示す。<br>
 1. 画像の赤枠で示した箇所を押下してVSCodeの拡張機能を開く。<br>
-<img src="./images/E1_ESP-IDFextension_install.png" width="500" height="" alt="ESP-IDF_Extension_インストール手順1"><br><br>
+<img src="./images/E1_ESP-IDFextension_install_2.png" width="500" height="" alt="ESP-IDF_Extension_インストール手順1"><br><br>
 
 1. 画像の赤枠で示したウィンドウにESP-IDFと入力し検索する。<br>
 <img src="./images/E1_ESP-IDFextension_install2.png" width="500" height="" alt="ESP-IDF_Extension_インストール手順2"><br><br>
@@ -153,7 +168,7 @@ ESP32では、専用のJTAGデバッガ(例：ESP-PROG)を接続することで�
 1. Start Easy Installationを押下する。<br>
 <img src="./images/E1_ESP-IDF_install2.png" width="500" height="" alt="Easy_Installation"><br><br>
 
-1. インストールするESP-IDFのバージョンを選択する。<br>
+1. インストールするESP-IDFのバージョン(例：V6.1.1) を選択する。<br>
 <img src="./images/E1_ESP-IDF_install3.png" width="500" height="" alt="Version_select"><br><br>
 
 1. Start Installationを押下する。<br>
@@ -166,6 +181,12 @@ ESP32では、専用のJTAGデバッガ(例：ESP-PROG)を接続することで�
 <img src="./images/E1_ESP-IDF_install6.png" width="500" height="" alt="Complete_Installation"><br>
 
 ### 1.2 ドライバのインストール
+本節では、CP210x Windows Driversのインストール手順を示す。<br>
+また、インストールするツールの概要は、以下に示す。<br>
+- CP210x Windows Drivers
+CP210x Windows Driversは、USB接続のCP210xシリーズデバイスを仮想COMポートとしてPCで使用するドライバである。
+CP210xシリーズは、USB と UART でシリアル通信を行えるようにするデバイスである。
+
 #### CP210x Windows Drivers インストール手順
 本項ではCP210xのドライバのインストール手順を示す。
 1. [ドライバダウンロードページ](https://www.silabs.com/software-and-tools/usb-to-uart-bridge-vcp-drivers?tab=downloads)へアクセスする。<br>
@@ -194,7 +215,10 @@ ESP32では、専用のJTAGデバッガ(例：ESP-PROG)を接続することで�
 <img src="./images/E1_check_install_Driver.png" width="500" height="" alt="check_Install2"><br>
 
 ## 2. シリアルターミナルの使い方
-本章ではシリアルターミナルの使い方とログの出力方法を説明する。
+<!-- 本章ではシリアルターミナルの使い方とログの出力方法を説明する。 -->
+シリアルターミナルとは、RS‑232/UART などのシリアルポートを通じて機器と通信し、送受信データを表示・操作するためのソフトウェアである。<br>
+本章では、本手順書でインストールしたVSCodeをシリアルターミナルとして使う。<br>
+
 ### 2.1 使用するツールと接続方法
 使用するツール：VSCode(ESP-IDF Extension)<br>
 接続方法：マイコンとPCをUSB接続する。<br>
@@ -202,6 +226,7 @@ ESP32では、専用のJTAGデバッガ(例：ESP-PROG)を接続することで�
 ### 2.2 通信設定(ポート、ボーレートなど)
 ポート：マイコンとPCをUSB接続後、デバイスマネージャーの"ポート（COMとLPT）"の項目に追加表示されるポート番号(例：COM3)<br>
 ボーレート：ESP-IDFにより自動設定されるため設定は不要。<br>
+
 ### 2.3 動作確認
 サンプルプログラムをマイコンに書き込んで実行し、シリアルターミナルの出力を確認する。<br>
 次に手順を示す。<br>
