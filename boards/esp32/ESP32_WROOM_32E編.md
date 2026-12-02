@@ -101,18 +101,18 @@ ESP32では、専用のJTAGデバッガ(例：ESP-PROG)を接続することで�
 本節ではVSCode、ESP-IDF拡張機能、ESP-IDF本体のインストール手順を示す。<br>
 また、インストールするツールの概要は、次に示す。<br>
 - VSCode  
-VS Code(Visual Studio Code) は、Microsoftが提供する無料のコードエディタである。
-プログラムの作成、編集、実行、デバッグを効率化できる。
+VSCode(Visual Studio Code) は、Microsoftが提供する無料のコードエディタである。  
+このエディタを用いて、プログラムの作成、編集、実行を効率化できる。  
 
 - ESP-IDF拡張機能  
-ESP-IDF拡張機能(ESP-IDF Extension) は、VSCodeでESP32などのESP-IDF対応デバイスの開発を容易にするためのツールである。
-VSCode内でESP-IDFのSDKを簡単にセットアップし、プロジェクトを作成することができる。
+ESP-IDF拡張機能(ESP-IDF Extension) は、VSCodeでESP32などのESP-IDF対応デバイスの開発を容易にするためのツールである。  
+VSCode内でESP-IDFのSDKを簡単にセットアップし、プロジェクトを作成することができる。  
 
 - ESP-IDF本体  
-ESP-IDF(Espressif IoT Development Framework) は、ESP32向けの開発フレームワークである。
-ESP32シリーズのマイコンを使った開発を統一的に行える環境を提供している。
+ESP-IDF(Espressif IoT Development Framework) は、ESP32向けの開発フレームワークである。  
+ESP32シリーズのマイコンを使った開発を統一的に行える環境を提供している。  
 
-#### 1.1.1 VS Code インストール手順
+#### 1.1.1 VSCode インストール手順
 本項ではVSCodeのインストール手順を示す。<br>
 1. VSCode公式の[ダウンロードページ](https://code.visualstudio.com/download)へアクセスし、Windows向けインストーラをダウンロードする。<br>
 <img src="./images/E1_vscode_download.png" width="500" height="" alt="VSCodeインストーラ_ダウンロード手順"><br><br>
