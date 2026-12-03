@@ -18,7 +18,7 @@
 ||CP210x Windows Drivers ver6.7.6|
 | SDK・ライブラリ | ESP-IDF ver6.1 |
 | 開発PCのOS | Windows 11 26H2 |
-| 最終検証日 | 2026/11/30 |
+| 最終検証日 | 2026/12/03 |
 
 ## 改版履歴
 
@@ -438,6 +438,8 @@ static const char *TAG = "LED_CONTROL";
 void app_main(void)
 {
     int led_state = 0;
+    int new_led_state = 0;
+    int button_state = 0;
 
     // LEDを出力モードに設定
     gpio_reset_pin(LED_GPIO);
@@ -455,10 +457,10 @@ void app_main(void)
 
     while (1) {
         // ボタンの状態を取得
-        int button_state = gpio_get_level(BUTTON_GPIO);
+        button_state = gpio_get_level(BUTTON_GPIO);
 
         // ボタンが押下されている場合(LOW)
-        int new_led_state = (button_state == 0) ? 1 : 0;
+        new_led_state = (button_state == 0) ? 1 : 0;
 
         // LEDの状態が変化した場合
         if (led_state != new_led_state) {
@@ -517,6 +519,7 @@ void app_main(void)
 {
     int button_count = 0;
     int previous_button_state = 1;
+    int button_state = 0;
 
     // ボタンを入力モードに設定
     gpio_reset_pin(BUTTON_GPIO);
@@ -527,7 +530,7 @@ void app_main(void)
 
     while (1) {
         // ボタンの状態を取得
-        int button_state = gpio_get_level(BUTTON_GPIO);
+        button_state = gpio_get_level(BUTTON_GPIO);
 
         // ボタンが押下された瞬間(HIGH → LOW)
         if (previous_button_state == 1 && button_state == 0) {
