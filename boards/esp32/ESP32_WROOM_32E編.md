@@ -13,9 +13,9 @@
 | 対象ボード | ESP32_WROOM_32E |
 | 開発言語 | C言語 |
 | IDE・ツール | VSCode ver1.146.0 |
-||ESP-IDF Extension ver2.3.0|
-||ESP-IDF Installation Maneger ver0.21.1|
-||CP210x Windows Drivers ver6.7.6|
+| | ESP-IDF Extension ver2.3.0 | 
+| | ESP-IDF Installation Maneger ver0.21.1 |
+| | CP210x Windows Drivers ver6.7.6 |
 | SDK・ライブラリ | ESP-IDF ver6.1 |
 | 開発PCのOS | Windows 11 26H2 |
 | 最終検証日 | 2026/12/03 |
@@ -38,6 +38,7 @@
 | 0.12 | 2026/12/02 | 永山善規 | 第0,1,2章を修正 |
 | 0.13 | 2026/12/03 | 永山善規 | 第3,5章を修正 |
 | 0.14 | 2026/12/03 | 奥村幸之丞, 永山善規 | 第3,5章を修正 |
+| 0.15 | 2026/12/11 | 永山善規 | 第0,1,2,5章を修正(フィードバック) |
 ---
 
 ## 0. 概要
@@ -48,18 +49,20 @@
 - ESP32-WROOM-32Eの接続方法とプロジェクト作成
 - ESP32-WROOM-32Eを用いたプログラムの動作の確認
 
+> 注意: ESP32-WROOM-32Eを用いた組み込み開発で不明点があった場合、本手順書の[トラブルシューティング](#7-トラブルシューティング)を参照する。
+
 ### 0.2 必要な機材
 必要な機材を次の表に示す。
 
 | 品名 | 数量 | 備考 |
 |---|---|---|
-| ESP32-DevKitC V4 (ESP32-WROOM-32E) | 1人1台 | 開発するマイコン本体 ブレッドボード上に配線済み |
-| USBケーブル (micro-B、データ通信対応) | 1人1本 | 給電・書込み・モニタ用 |
-| ブレッドボード | 1人1式 | LED・ボタンの配線をする |
-| LED・抵抗 (330Ω 程度) | 1人1組 | 題材1・2・4・5・6で使用 ブレッドボード上に配線済み |
-| タクトスイッチ | 1人1個 | 題材2・3・5・6で使用 ブレッドボード上に配線済み |
+| ESP32-DevKitC V4 (ESP32-WROOM-32E) | 1台 | 開発するマイコン本体 ブレッドボード上に配線済み |
+| USBケーブル (micro-B、データ通信対応) | 1本 | 給電・書込み・モニタ用 |
+| ブレッドボード | 1式 | LED・ボタンの配線をする |
+| LED・抵抗 (330Ω 程度) | 1組 | 題材1・2・4・5・6で使用 ブレッドボード上に配線済み |
+| タクトスイッチ | 1個 | 題材2・3・5・6で使用 ブレッドボード上に配線済み |
 <!--| ESP-PROG (JTAGデバッガ) | 1セット | デバッグ用 | -->
-<!-- |ジャンパワイヤ | 1人1式 | JTAGの配線 | -->
+<!-- |ジャンパワイヤ | 1式 | JTAGの配線 | -->
 
 ### 0.3 前提知識・事前準備
 <!-- 既存の Git/GitHub 運用・Redmine 運用を参考に、前提とする知識と準備を書く -->
@@ -170,6 +173,7 @@ ESP32シリーズのマイコンを使った開発を統一的に行える環境
 <img src="./images/E1_ESP-IDF_install2.png" width="500" height="" alt="Easy_Installation"><br><br>
 
 1. インストールするESP-IDFのバージョン(例：V6.1.1) を選択する。<br>
+> 注意: インストールするバージョンにより、画像と実際のファイル容量が異なる場合もあるが問題ない。<br>
 <img src="./images/E1_ESP-IDF_install3.png" width="500" height="" alt="Version_select"><br><br>
 
 1. Start Installationを押下する。<br>
@@ -179,6 +183,7 @@ ESP32シリーズのマイコンを使った開発を統一的に行える環境
 <img src="./images/E1_ESP-IDF_install5.png" width="500" height="" alt="Wait_Installation"><br><br>
 
 > 確認: インストール完了画面が出れば成功<br>
+> 注意: インストール失敗画面が出た場合、インストールするESP-IDFのバージョンを一つ下げて、再度インストールする。<br>
 <img src="./images/E1_ESP-IDF_install6.png" width="500" height="" alt="Complete_Installation"><br>
 
 ### 1.2 ドライバのインストール
@@ -242,7 +247,7 @@ CP210xシリーズは、USB と UART でシリアル通信を行えるように�
 1. ESP-IDF Examples > get-started > hello_worldと押下して進む。<br>
 <img src="./images/E1_ESP-IDF_hello1_2.png" width="300" height="" alt="hello1"><br><br>
 
-1. hello_worldを押下すると赤枠で示したボタンが表示されるので押下する。<br>
+1. 右上のCreate project using template hello_worldを押下する。<br>
 <img src="./images/E1_ESP-IDF_hello2_2.png" width="300" height="" alt="hello2"><br><br>
 
 1. Choose ESP-IDF Target (IDF_TARGET)をesp32にする。<br>
@@ -272,6 +277,7 @@ CP210xシリーズは、USB と UART でシリアル通信を行えるように�
 
 > 確認: ビルドと書込みを待ち、ターミナルに`Hello world!`が出力されれば成功<br>
 > 注意: このとき自動でプログラムがリスタートされ続けるが、期待通りの挙動<br>
+> 注意: リスタートされ続ける処理を停止する場合、Ctrl + ] を押下 <br>
 <img src="./images/E1_ESP-IDF_hello10.png" width="500" height="" alt="hello10"><br>
 
 ## 3. プロジェクト作成
@@ -347,6 +353,11 @@ FreeRTOSを導入することにより、次の利点がある。
 #### コーディング時の注意
 コーディング時に main.c 以外の .c ファイルを作成した場合は、main ディレクトリ内の CMakeLists.txt にビルド対象のソースファイルとして追記する必要がある。<br>
 なおVSCode上でファイルを新規作成した際に自動で追記される場合もあるため、CMakeLists.txt の記述を確認すること。<br>
+
+#### ビルド時の注意
+画面下部の炎マーク(Build, Flash and Monitor)を押下してビルドする前に、次を確認する。
+- 画面下部の星マークに"UART"の文字列がない場合、星マークを押下して、画面上部のUARTを押下する。
+- 画面下部のプラグマークに”detect”の文字列がある場合、プラグマークを押下して、画面上部のCOMx Silicon Labsを押下する。
 
 ### 5.1 FreeRTOSの導入・設定
 FreeRTOSは、本手順書の「1.1 ツールのインストール」でインストールしたESP-IDF(Espressif IoT Development Framework)に組み込まれている。
