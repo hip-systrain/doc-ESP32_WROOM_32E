@@ -39,7 +39,7 @@
 | 0.13 | 2026/12/03 | 永山善規 | 第3,5章を修正 |
 | 0.14 | 2026/12/03 | 奥村幸之丞, 永山善規 | 第3,5章を修正 |
 | 1.0 | 2026/12/04 | 奥村幸之丞 | 初版作成 |
-| 1.1 | 2026/12/11 | 永山善規 | 第0,1,2,5章を修正(フィードバック) |
+| 1.1 | 2026/12/18 | 永山善規 | 第0,1,2,5章を修正(フィードバック) |
 ---
 
 ## 0. 概要
@@ -141,7 +141,7 @@ ESP32シリーズのマイコンを使った開発を統一的に行える環境
 1. 「インストール」を押下する。<br>
 <img src="./images/E1_vscode_install6.png" width="500" height="" alt="VSCode_インストール手順6"><br><br>
 
-> 確認: 「完了」の画面が出れば成功<br>
+    > 確認: 「完了」の画面が出れば成功<br>
 <img src="./images/E1_vscode_install7.png" width="500" height="" alt="VSCode_インストール手順7"><br>
 
 #### 1.1.2 ESP-IDF Extension インストール手順
@@ -155,7 +155,7 @@ ESP32シリーズのマイコンを使った開発を統一的に行える環境
 1. Installボタンを押下してインストールする。<br>
 <img src="./images/E1_ESP-IDFextension_install3.png" width="500" height="" alt="ESP-IDF_Extension_インストール手順3"><br><br>
 
-> 確認: 赤枠で示したアイコンが表示されればインストール成功<br>
+    > 確認: 赤枠で示したアイコンが表示されればインストール成功<br>
 <img src="./images/E1_ESP-IDFextension_install4.png" width="500" height="" alt="ESP-IDF_Extension_インストール手順4"><br><br>
 
 #### 1.1.3 ESP-IDF 本体インストール手順
@@ -174,7 +174,7 @@ ESP32シリーズのマイコンを使った開発を統一的に行える環境
 <img src="./images/E1_ESP-IDF_install2.png" width="500" height="" alt="Easy_Installation"><br><br>
 
 1. インストールするESP-IDFのバージョン(例：V6.1.1) を選択する。<br>
-> 注意: インストールするバージョンにより、画像と実際のファイル容量が異なる場合もあるが問題ない。<br>
+    > 注意: インストールするバージョンにより、画像と実際のファイル容量が異なる場合もあるが問題ない。
 <img src="./images/E1_ESP-IDF_install3.png" width="500" height="" alt="Version_select"><br><br>
 
 1. Start Installationを押下する。<br>
@@ -183,8 +183,8 @@ ESP32シリーズのマイコンを使った開発を統一的に行える環境
 1. インストールを待つ。(15分～30分程度)<br>
 <img src="./images/E1_ESP-IDF_install5.png" width="500" height="" alt="Wait_Installation"><br><br>
 
-> 確認: インストール完了画面が出れば成功<br>
-> 注意: インストール失敗画面が出た場合、インストールするESP-IDFのバージョンを一つ下げて、再度インストールする。<br>
+    > 確認: インストール完了画面が出れば成功<br>
+    > 注意: インストール失敗画面が出た場合、インストールするESP-IDFのバージョンを一つ下げて、再度インストールする。<br>
 <img src="./images/E1_ESP-IDF_install6.png" width="500" height="" alt="Complete_Installation"><br>
 
 ### 1.2 ドライバのインストール
@@ -208,7 +208,7 @@ CP210xシリーズは、USB と UART でシリアル通信を行えるように�
 1. 「同意します」にチェックを入れて「次へ」を押下する。<br>
 <img src="./images/E1_CP210xDrivers_install3.png" width="500" height="" alt="Driver_Installation3"><br><br>
 
-> 確認: 完了画面が表示されれば成功<br>
+    > 確認: 完了画面が表示されれば成功<br>
 <img src="./images/E1_CP210xDrivers_install4.png" width="500" height="" alt="Driver_Installation4"><br>
 
 
@@ -276,10 +276,12 @@ CP210xシリーズは、USB と UART でシリアル通信を行えるように�
 1. 画面下部の炎マーク(Build, Flash and Monitor)を押下する。<br>
 <img src="./images/E1_ESP-IDF_hello7_2.png" width="500" height="" alt="hello7"><br><br>
 
-> 確認: ビルドと書込みを待ち、ターミナルに`Hello world!`が出力されれば成功<br>
-> 注意: このとき自動でプログラムがリスタートされ続けるが、期待通りの挙動<br>
-> 注意: リスタートされ続ける処理を停止する場合、Ctrl + ] を押下 <br>
-<img src="./images/E1_ESP-IDF_hello10.png" width="500" height="" alt="hello10"><br>
+    > 確認: ビルドと書込みを待ち、ターミナルに`Hello world!`が出力されれば成功<br>
+    > 注意: このとき自動でプログラムがリスタートされ続けるが、期待通りの挙動<br>
+    > 注意: リスタートされ続ける処理を停止する場合、Ctrl + ] を押下<br>
+<img src="./images/E1_ESP-IDF_hello10.png" width="500" height="" alt="hello10"><br><br>
+
+1. 期待通りの動作を確認後、VSCodeをクローズする。<br>
 
 ## 3. プロジェクト作成
 本章は新規プロジェクトの作成と、プロジェクトの構成について説明する。<br>
@@ -302,12 +304,13 @@ CP210xシリーズは、USB と UART でシリアル通信を行えるように�
 
 1. 「New Project」タブ内で画面が更新されたら、設定内容を確認し、画面下側にある「Create Project」を押下する。<br>
 「Project Name」は任意の名称を付け、「Enter Project directory」の項目は任意のパスを設定する。その他の項目はデフォルトで設定する。<br>
+    > 注意: 任意の名称と任意のパスに2バイトコードの文字(例：全角文字)は使用しない。
 <img src="./images/E1_3.5.png" width="500" height="" alt="setting5"><br><br>
 
 1. 「New Project」タブ内で画面が更新されたら、「Open Project」を押下する。<br>
 <img src="./images/E1_3.6.png" width="500" height="" alt="setting6"><br><br>
 
-> 確認: プロジェクトが開けば成功<br>
+    > 確認: プロジェクトが開けば成功<br>
 <img src="./images/E1_3.9.png" width="500" height="" alt="setting8"><br>
 
 ### 3.2 プロジェクトの構成(フォルダ・ファイルの役割)
@@ -343,7 +346,8 @@ sample_project
 本章で実施予定であった題材1~4は5章で実施する。<br>
 
 ## 5. コーディング・ビルド・書込み(FreeRTOS)
-本章では、FreeRTOSを使用したコーディング・ビルド・書込みの手順を題材を用いて示す。
+本章では、FreeRTOSを使用したコーディング・ビルド・書込みの手順を題材を用いて示す。<br>
+また、本章の題材では、main.cにプログラムを追記して、ビルドと動作確認を行う。動作確認後はVSCodeをクローズする。
 #### FreeRTOSとは
 FreeRTOSとは、組み込みシステム向けに設計された軽量・オープンソースのRTOS(Real-Time Operating System)である。<br>
 また、RTOSとは、決められた期限内に処理を完了することを保証する組込み向けOSである。<br>
@@ -434,7 +438,7 @@ void app_main(void)
 1. 画面下部の炎マーク(Build, Flash and Monitor)を押下する。<br>
 <img src="./images/E1_ESP-IDF_hello7.png" width="300" height="" alt="hello7"><br><br>
 
-> 確認 :画面右下にFlash Doneが表示されれば成功。<br>
+    > 確認 :画面右下にFlash Doneが表示されれば成功。<br>
 <img src="./images/E1_flash_done.png" width="300" height="" alt="flash_done"><br><br>
 
 
@@ -517,7 +521,7 @@ void app_main(void)
 1. 画面下部の炎マーク(Build, Flash and Monitor)を押下する。<br>
 <img src="./images/E1_ESP-IDF_hello7.png" width="300" height="" alt="hello7"><br><br>
 
-> 確認: 画面右下にFlash Doneが表示されれば成功。<br>
+    > 確認: 画面右下にFlash Doneが表示されれば成功。<br>
 <img src="./images/E1_flash_done.png" width="300" height="" alt="flash_done"><br><br>
 
 #### 5.3.5 動作確認
@@ -585,7 +589,7 @@ void app_main(void)
 1. 画面下部の炎マーク(Build, Flash and Monitor)を押下する。<br>
 <img src="./images/E1_ESP-IDF_hello7.png" width="300" height="" alt="hello7"><br><br>
 
-> 確認: 画面右下にFlash Doneが表示されれば成功。<br>
+    > 確認: 画面右下にFlash Doneが表示されれば成功。<br>
 <img src="./images/E1_flash_done.png" width="300" height="" alt="flash_done"><br><br>
 
 #### 5.4.5 動作確認
@@ -674,7 +678,7 @@ void app_main(void)
 1. 画面下部の炎マーク(Build, Flash and Monitor)を押下する。<br>
 <img src="./images/E1_ESP-IDF_hello7.png" width="300" height="" alt="hello7"><br><br>
 
-> 確認: 画面右下にFlash Doneが表示されれば成功。<br>
+    > 確認: 画面右下にFlash Doneが表示されれば成功。<br>
 <img src="./images/E1_flash_done.png" width="300" height="" alt="flash_done"><br><br>
 
 #### 5.5.5 動作確認
@@ -778,14 +782,14 @@ void button_task(void *pvParameters)
 1. 画面下部の炎マーク(Build, Flash and Monitor)を押下する。<br>
 <img src="./images/E1_ESP-IDF_hello7.png" width="300" height="" alt="hello7"><br><br>
 
-> 確認: 画面右下にFlash Doneが表示されれば成功。<br>
+    > 確認: 画面右下にFlash Doneが表示されれば成功。<br>
 <img src="./images/E1_flash_done.png" width="300" height="" alt="flash_done"><br><br>
 
 
 #### 5.6.5 動作確認
 > 確認: 次の3点が確認できれば成功
-> - マイコンボードのボタンを押下することで、LEDの表示でON/OFFが切り替わることを確認する。
-> - マイコンボードのボタンを押下し続けることで、LEDの表示が点滅することを確認する。
+> - マイコンボードのボタンを押下することで、LEDの点灯と消灯が切り替わることを確認する。
+<!-- > - マイコンボードのボタンを押下し続けることで、LEDの表示が点滅することを確認する。 -->
 > - マイコンボードのボタンを押下することで、VSCodeのターミナルに次の2点が交互に出力されることを確認する。
 >   * BUTTON: LED state changed: 1
 >   * BUTTON: LED state changed: 0
@@ -937,7 +941,7 @@ void led_task(void *pvParameters)
 1. 画面下部の炎マーク(Build, Flash and Monitor)を押下する。<br>
 <img src="./images/E1_ESP-IDF_hello7.png" width="300" height="" alt="hello7"><br><br>
 
-> 確認: 画面右下にFlash Doneが表示されれば成功<br>
+    > 確認: 画面右下にFlash Doneが表示されれば成功<br>
 <img src="./images/E1_flash_done.png" width="300" height="" alt="flash_done"><br><br>
 
 
@@ -965,6 +969,7 @@ void led_task(void *pvParameters)
 | ビルド後、エラーメッセージ「No serial ports found.」が表示される。 | マイコンがPCと接続されていない。または、ポート番号がかみ合っていない。 | デバイスマネージャーを起動し、ポート番号が認証していることを確認する。 |
 | ビルド後、エラーメッセージ「ERROR: A fatal error occurred: Could not open COM3, the port is busy or doesn't exist.」が表示される。 | 一方のVSCodeでビルドまたは実行中の時、他方のVSCodeでビルドしている。 | ビルドまたは実行時は1プロジェクトのみにする。 |
 | ビルドは成功したが、LEDが点灯しない、ボタン操作が機能しない。 | プログラムとマイコンでPIN番号が一致していない。 | PIN番号を一致させる。 |
+| VSCodeでOpen Projectを押下した後、画面下側に星マークやプラグマークが表示されない。 | VSCodeのセキュリティ機能によりコードを実行する機能を制限している。 | VSCodeの画面左下にある”制限モード”を押下すると、「ワークスペースの信頼」画面がオープンされる。この画面で信頼済みフォルダー内にある"信頼する"を押下してから画面をクローズする。 |
 
 ## 8. 参考資料
 次の資料を参照する。
